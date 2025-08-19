@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Form</title>
+  </head>
+  <body>
+    <style>
+      .userForm {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+    <h2 style="display: flex; justify-content: center; align-items: center">
+      User Registration Form
+    </h2>
+    <form
+      id="userForm"
+      style="
+        background: rgb(69, 69, 126);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        padding: 20px 20px;
+        gap: 10px;
+      "
+    >
+      <label>First Name:</label>
+      <input type="text" name="first_name" required /><br /><br />
+
+      <label>Last Name:</label>
+      <input type="text" name="last_name" required /><br /><br />
+
+      <label>ID:</label>
+      <input type="number" name="id" required /><br /><br />
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+   
+
+    <script>
+      document
+        .getElementById("userForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const formData = {
+            first_name: e.target.first_name.value,
+            last_name: e.target.last_name.value,
+            id: e.target.id.value,
+          };
+
+          const res = await fetch("/newUser", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+          });
+
+          const text = await res.text();
+          document.getElementById("message").innerText = text;
+        });
+    </script>
+  </body>
+</html>
+  </body>
+</html>
+
+
+<!-- //some script file
+ <script>
+      const form = document.getElementById("userForm");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const formData = {
+          first_name: e.target.first_name.value,
+          last_name: e.target.last_name.value,
+          id: e.target.id.value,
+        };
+        try {
+          const res = await fetch("/newUser", {
+            method: "post",
+            headers: { "content type": "application/text" },
+            body: JSON.stringify(formData),
+          });
+          const text = await res.text();
+          message.innerText = text; // response show karo
+        } catch (err) {
+          message.innerText = "Error: " + err.message;
+        }
+      });
+    </script> -->
