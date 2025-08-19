@@ -7,6 +7,10 @@ const app = express();
 app.use(express.urlencoded());
 app.use(express.json()); // this is the parser and it convert data
 // app.use(express.static(path.join(__dirname, "public")));
+app.get("/", async (req, res) => {
+  
+  res.sendFile("<h1>Server Started<h1>");
+});
 
 app.get("/home", async (req, res) => {
   const newUser = await userModels.find({ _id: "68a464c654fddbfd499f7198" });
